@@ -5,13 +5,13 @@ export function ProblemExample() {
   const { example } = PROBLEM_COPY;
 
   return (
-    <figure data-editorial-stage className="relative isolate min-h-76 w-full min-w-0 overflow-hidden rounded-2xl min-[900px]:aspect-[1.65] min-[900px]:min-h-72">
+    <figure className="relative isolate min-h-76 w-full min-w-0 overflow-hidden rounded-2xl bg-(--surface-2) [--editorial-glass:light-dark(rgba(255,255,255,0.72),rgba(20,22,26,0.76))] [--editorial-edge:light-dark(rgba(255,255,255,0.9),rgba(255,255,255,0.1))] min-[900px]:aspect-[1.65] min-[900px]:min-h-72">
       <figcaption className="absolute top-[6%] left-[6%] text-xs font-medium tracking-[0.08em] text-(--muted) uppercase [font-family:var(--mono-font)]">
         {example.label}
       </figcaption>
       <span aria-hidden="true" className="absolute -top-[45%] -right-[14%] h-[160%] w-[62%] bg-[radial-gradient(ellipse_at_center,var(--accent-line),transparent_68%)]" />
       <span aria-hidden="true" className="absolute top-[12%] -right-4 bottom-[13%] left-[18%] rounded-3xl border border-dashed border-(--accent-text)/45" />
-      <div data-editorial-glass className="absolute top-[16%] -right-4 left-[24%] rounded-l-2xl">
+      <div className="absolute top-[16%] -right-4 left-[24%] rounded-l-2xl border border-(--line) bg-(--surface) shadow-(--soft-shadow) supports-backdrop-filter:border-(--editorial-edge) supports-backdrop-filter:bg-(--editorial-glass) supports-backdrop-filter:backdrop-blur-lg">
         <div className="flex items-center justify-between gap-2 border-b border-(--line) px-3 py-2.5 pr-8">
           <div aria-hidden="true" className="flex items-center gap-1">
             <span className="size-1.5 rounded-full bg-(--accent-text)" />
@@ -30,7 +30,7 @@ export function ProblemExample() {
           <div className="h-1.5 w-[58%] rounded-full bg-(--text)/10" />
         </div>
       </div>
-      <div data-editorial-glass className="absolute bottom-[10%] left-[6%] max-w-[88%] rounded-xl p-2 min-[900px]:bottom-[14%]">
+      <div className="absolute bottom-[10%] left-[6%] max-w-[88%] rounded-xl border border-(--line) bg-(--surface) p-2 shadow-(--soft-shadow) supports-backdrop-filter:border-(--editorial-edge) supports-backdrop-filter:bg-(--editorial-glass) supports-backdrop-filter:backdrop-blur-lg min-[900px]:bottom-[14%]">
         <div className="flex items-start gap-2 rounded-lg bg-(--surface) px-2.5 py-2 min-[900px]:items-center min-[900px]:gap-3 min-[900px]:px-3">
           <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-(--accent-tint) text-(--accent-text)">
             <CircleAlert size={17} aria-hidden="true" />

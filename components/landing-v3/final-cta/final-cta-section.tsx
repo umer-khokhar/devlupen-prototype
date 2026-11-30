@@ -1,9 +1,8 @@
-import { ArrowDown } from "lucide-react";
-import Image from "next/image";
+import { ArrowUpRight, ArrowRight } from "lucide-react";
 import Link from "next/link";
-import ctaArtwork from "@/public/3d-abatracts/shape1.png";
-import { MODULES_HREF } from "../shared/landing-copy";
-import { StartLearningLink } from "../shared/start-learning-link";
+import { EditorialLabel } from "../shared/editorial-label";
+import { LANDING_COPY, MODULES_HREF } from "../shared/landing-copy";
+import { FinalCtaArtwork } from "./final-cta-artwork";
 import { FINAL_CTA_COPY } from "./final-cta-copy";
 
 export function FinalCtaSection() {
@@ -11,37 +10,37 @@ export function FinalCtaSection() {
     <section
       id="start-learning"
       aria-labelledby="final-cta-heading"
-      className="relative isolate grid min-h-[clamp(26rem,35.5vw,44rem)] scroll-mt-6 place-items-center overflow-hidden bg-[color-mix(in_srgb,var(--bg)_96%,var(--text))] px-(--gutter) py-18 text-center"
+      className="scroll-mt-8 bg-(--surface-2)"
     >
-      <Image
-        src={ctaArtwork}
-        alt=""
-        aria-hidden="true"
-        loading="lazy"
-        sizes="(max-width: 459px) 108vw, (max-width: 840px) 496px, (max-width: 1247px) 59vw, 736px"
-        className="pointer-events-none absolute top-1/2 left-1/2 -z-10 h-auto w-[min(108%,clamp(31rem,59vw,46rem))] max-w-none -translate-x-1/2 -translate-y-1/2 select-none opacity-[0.08] grayscale"
-      />
-      <div className="relative mx-auto flex max-w-full flex-col items-center">
-        <h2
-          id="final-cta-heading"
-          className="text-[clamp(2.25rem,3.6vw,3.5rem)] leading-[1.02] font-medium tracking-[-0.045em] [font-family:var(--heading-font)]"
-        >
-          {FINAL_CTA_COPY.heading[0]}<br />
-          {FINAL_CTA_COPY.heading[1]}
-        </h2>
-        <p className="mt-5 max-w-[34ch] text-base leading-relaxed text-balance text-(--muted)">
-          {FINAL_CTA_COPY.description}
-        </p>
-        <div className="mt-5 flex flex-wrap justify-center gap-2.5">
-          <StartLearningLink />
-          <Link
-            href={MODULES_HREF}
-            className="inline-flex min-h-(--control-size) items-center justify-center gap-2 rounded-(--radius-pill) bg-[color-mix(in_srgb,var(--bg)_91%,var(--text))] px-4 text-sm font-medium text-(--text) hover:bg-(--bg)"
-          >
-            {FINAL_CTA_COPY.modulesAction}
-            <ArrowDown size={15} aria-hidden="true" />
-          </Link>
+      <div className="mx-auto grid w-full max-w-(--content-width) items-center gap-8 px-(--gutter) pt-14 pb-8 min-[900px]:min-h-128 min-[900px]:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] min-[900px]:py-16">
+        <div className="min-w-0">
+          <EditorialLabel label={FINAL_CTA_COPY.label} />
+          <h2 id="final-cta-heading" className="max-w-[16ch] text-[clamp(2.5rem,4.2vw,3.75rem)] leading-[1.08] font-medium tracking-[-0.04em] text-balance [font-family:var(--heading-font)]">
+            <span className="block">{FINAL_CTA_COPY.headingLead}</span>{" "}
+            <span className="block text-(--muted)">{FINAL_CTA_COPY.headingEnd}</span>
+          </h2>
+          <p className="mt-6 max-w-[38ch] text-base/7 text-pretty text-(--muted)">
+            {FINAL_CTA_COPY.description}
+          </p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Link
+              href={LANDING_COPY.startLearningHref}
+              prefetch={false}
+              className="inline-flex min-h-12 touch-manipulation items-center justify-center gap-3 rounded-(--radius-pill) border border-(--button-bg) bg-(--button-bg) px-4.5 py-3 text-[0.8125rem] leading-normal font-medium text-(--button-text) hover:border-(--accent-text) hover:bg-(--surface) hover:text-(--text)"
+            >
+              {FINAL_CTA_COPY.startAction}
+              <ArrowRight size={16} aria-hidden="true" className="shrink-0" />
+            </Link>
+            <Link
+              href={MODULES_HREF}
+              className="inline-flex min-h-12 touch-manipulation items-center justify-center gap-3 rounded-(--radius-pill) border border-(--line) bg-(--surface-2) px-4.5 py-3 text-[0.8125rem] leading-normal font-medium text-(--text) hover:border-(--muted) hover:bg-(--surface)"
+            >
+              {FINAL_CTA_COPY.modulesAction}
+              <ArrowUpRight size={15} aria-hidden="true" className="shrink-0" />
+            </Link>
+          </div>
         </div>
+        <FinalCtaArtwork />
       </div>
     </section>
   );

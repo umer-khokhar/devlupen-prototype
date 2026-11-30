@@ -1,15 +1,6 @@
-import type { TopicIcon } from "./module-icons";
+import type { LearningModule } from "./modules.types";
 
-type ModuleTopic = { title: string; icon: TopicIcon } & (
-  | { status: "live"; href: string }
-  | { status: "soon"; href: null }
-);
-
-export type LearningModule = {
-  number: string;
-  title: string;
-  topics: readonly ModuleTopic[];
-};
+export type { LearningModule } from "./modules.types";
 
 export const MODULES_COPY = {
   heading: "Two modules, one path",
@@ -29,6 +20,11 @@ export const LEARNING_MODULES: readonly LearningModule[] = [
   {
     number: "01",
     title: "Think Like an Engineer",
+    // DRAFT COPY: curriculum path label.
+    pathLabel: "Foundations",
+    schematic: ["braces", "network", "layers"],
+    // DRAFT COPY: module description for owner review.
+    description: "Understand JavaScript, think through problems and see how applications fit together.",
     topics: [
       { title: "JavaScript Core Concepts", icon: "braces", href: null, status: "soon" },
       { title: "Problem Solving and Computational Thinking", icon: "brain", href: null, status: "soon" },
@@ -40,6 +36,11 @@ export const LEARNING_MODULES: readonly LearningModule[] = [
   {
     number: "02",
     title: "Work With AI",
+    // DRAFT COPY: curriculum path label.
+    pathLabel: "AI practice",
+    schematic: ["file", "workflow", "flask"],
+    // DRAFT COPY: module description for owner review.
+    description: "Build on those foundations to specify tasks, work with AI and verify the result.",
     topics: [
       { title: "The Mental Model Shift", icon: "compass", href: null, status: "soon" },
       { title: "How AI Coding Tools Work", icon: "terminal", href: null, status: "soon" },

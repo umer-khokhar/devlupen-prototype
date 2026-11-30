@@ -6,12 +6,12 @@ export function FaqSection() {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="mx-auto w-full max-w-(--content-width) scroll-mt-6 px-(--gutter) pb-18 min-[900px]:pb-28"
+      className="mx-auto w-full max-w-(--content-width) scroll-mt-6 px-(--gutter) pb-(--section-space)"
     >
       <div>
         <h2
           id="faq-heading"
-          className="text-center text-4xl leading-[1.1] font-semibold tracking-[-0.025em] text-balance [font-family:var(--heading-font)] min-[900px]:text-5xl min-[900px]:whitespace-nowrap"
+          className="text-center text-(length:--editorial-title) leading-[1.1] font-medium tracking-[-0.02em] text-balance [font-family:var(--heading-font)]"
         >
           {FAQ_HEADING}
         </h2>
@@ -24,7 +24,7 @@ export function FaqSection() {
               key={question}
               className="group border-b border-(--line)"
             >
-              <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-4 text-base leading-snug font-medium hover:underline min-[900px]:min-h-17 min-[900px]:text-lg [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-16 touch-manipulation cursor-pointer list-none items-center justify-between gap-4 py-4 text-base leading-snug font-medium hover:underline [&::-webkit-details-marker]:hidden">
                 <span>{question}</span>
                 <Plus
                   size={20}

@@ -1,29 +1,39 @@
 import { EditorialLabel } from "../shared/editorial-label";
-import { ClearSpecPanel } from "./clear-spec-panel";
-import { SPEC_EXAMPLE_COPY } from "./spec-example-copy";
-import { VagueChatPanel } from "./vague-chat-panel";
+import { AI_ERA_COPY } from "./ai-era-copy";
+import { AiReviewExample } from "./ai-review-example";
 
 export function SpecExampleSection() {
-  const { label, heading } = SPEC_EXAMPLE_COPY;
+  const copy = AI_ERA_COPY;
 
   return (
     <section
-      id="spec-example"
-      aria-labelledby="spec-example-heading"
-      className="mx-auto w-full max-w-(--content-width) px-(--gutter) pt-8 pb-14 min-[900px]:pt-12 min-[900px]:pb-24"
+      id="ai-era-development"
+      aria-labelledby="ai-era-heading"
+      className="mx-auto w-full max-w-(--editorial-width) scroll-mt-8 px-(--gutter) pt-[calc(var(--section-space)/2)] pb-(--section-space)"
     >
-      <div className="text-center">
-        <EditorialLabel label={label} />
-        <h2
-          id="spec-example-heading"
-          className="mx-auto max-w-[24ch] text-4xl leading-[1.1] font-medium tracking-[-0.025em] text-balance [font-family:var(--heading-font)] min-[900px]:text-[clamp(2.25rem,3.35vw,2.75rem)]"
-        >
-          {heading}
-        </h2>
-      </div>
-      <div className="mx-auto mt-8 grid max-w-[64rem] gap-6 min-[900px]:mt-12 min-[900px]:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] min-[900px]:grid-rows-[auto_1fr_auto] min-[900px]:gap-y-0">
-        <VagueChatPanel />
-        <ClearSpecPanel />
+      <div className="grid items-center gap-(--feature-gap) min-[900px]:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
+        <div>
+          <EditorialLabel label={copy.label} />
+          <h2
+            id="ai-era-heading"
+            className="max-w-[22ch] text-(length:--editorial-title) leading-[1.1] font-medium tracking-[-0.025em] text-balance [font-family:var(--heading-font)]"
+          >
+            {copy.heading}
+          </h2>
+          <p className="mt-5 max-w-[48ch] text-base leading-relaxed text-pretty text-(--muted)">{copy.description}</p>
+          <div className="mt-8 grid gap-5">
+            {copy.habits.map((habit) => (
+              <div key={habit.title} className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3">
+                <span aria-hidden="true" className="mt-2.5 size-1 rounded-(--radius-pill) bg-(--accent)" />
+                <div>
+                  <h3 className="text-sm/[1.5] font-medium [font-family:var(--heading-font)]">{habit.title}</h3>
+                  <p className="mt-1 text-[0.8125rem] leading-relaxed text-(--muted)">{habit.body}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <AiReviewExample />
       </div>
     </section>
   );

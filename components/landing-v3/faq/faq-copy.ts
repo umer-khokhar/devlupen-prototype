@@ -1,9 +1,6 @@
-type FaqItem = {
-  question: string;
-  answer: string;
-};
+import type { FaqItem } from "./faq.types";
 
-export const FAQ_HEADING = "Frequently Asked Questions";
+export const FAQ_HEADING = "Frequently asked questions";
 // DRAFT COPY: subtitle for the FAQ layout.
 export const FAQ_INTRO =
   "A few things to know before you start learning with Devlupen.";
@@ -24,7 +21,7 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
   },
   {
     question: "Will there be videos or an AI tutor?",
-    answer: "The docs come first. Other formats may follow.",
+    answer: "The docs are still in progress and come first. Visualizations, code experiments and AI guidance are planned, not available yet. Other formats may follow.",
   },
   {
     question: "Where should I begin?",

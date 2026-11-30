@@ -1,7 +1,6 @@
 import { EditorialLabel } from "../shared/editorial-label";
 import { LEARNING_OUTCOMES_COPY } from "./learning-outcomes-copy";
 import { LearningOutcomesShowcase } from "./learning-outcomes-showcase";
-import "./learning-outcomes.css";
 
 export function LearningOutcomesSection() {
   return (

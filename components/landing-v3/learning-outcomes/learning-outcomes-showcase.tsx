@@ -43,7 +43,7 @@ export function LearningOutcomesShowcase() {
 
   return (
     <div className="mt-7 min-[900px]:mt-10">
-      <div className="outcome-tab-scroll mx-auto w-fit max-w-full overflow-x-auto">
+      <div className="mx-auto w-fit max-w-full overflow-x-auto scroll-px-1 [scrollbar-color:var(--muted)_transparent] [scrollbar-width:thin]">
         <div
           ref={list}
           role="tablist"
@@ -63,7 +63,7 @@ export function LearningOutcomesShowcase() {
                 tabIndex={active === index ? 0 : -1}
                 onClick={(event) => selectTab(index, event.currentTarget)}
                 onKeyDown={(event) => handleKey(event, index)}
-                className="outcome-tab flex min-h-(--control-size) shrink-0 cursor-pointer items-center gap-1.5 rounded-(--radius-pill) px-2 text-xs font-medium whitespace-nowrap text-(--muted)"
+                className="flex min-h-(--control-size) shrink-0 cursor-pointer items-center gap-1.5 rounded-(--radius-pill) px-2 text-xs font-medium whitespace-nowrap text-(--muted) hover:bg-(--surface-2) hover:text-(--text) focus-visible:-outline-offset-2 aria-selected:bg-(--accent-tint) aria-selected:text-(--text) aria-selected:hover:bg-(--accent-tint)"
               >
                 <Icon size={13} aria-hidden="true" className="shrink-0 text-(--accent-text)" />
                 {tab}

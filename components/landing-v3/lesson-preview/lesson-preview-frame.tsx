@@ -1,4 +1,5 @@
 import { BookOpen } from "lucide-react";
+import { TerminalFrame } from "../shared/terminal-frame";
 import { LessonCodePanel } from "./lesson-code-panel";
 import { LessonDiagramPanel } from "./lesson-diagram-panel";
 import { LessonOverview } from "./lesson-overview";
@@ -8,17 +9,11 @@ import { LessonTabs } from "./lesson-tabs";
 
 export function LessonPreviewFrame() {
   return (
-    <div className="relative px-2 pb-2 min-[900px]:px-3 min-[900px]:pb-3" data-lesson-glass>
-      <div className="flex min-h-16 items-center justify-between gap-2 px-2 pt-3 min-[900px]:min-h-[4.5rem] min-[900px]:px-3 min-[900px]:pt-2">
-        <div aria-hidden="true" className="flex items-center gap-2 text-(--accent)">
-          <span className="size-3 rounded-full bg-current opacity-75" />
-          <span className="size-3 rounded-full bg-current opacity-50" />
-          <span className="size-3 rounded-full bg-current opacity-30" />
-        </div>
+    <TerminalFrame title={
         <h2 id="lesson-preview-heading" className="rounded-(--radius-pill) bg-(--surface) px-2.5 py-1 text-xs font-medium text-(--muted) [font-family:var(--mono-font)]">
           {LESSON_PREVIEW_COPY.frameLabel}
         </h2>
-      </div>
+    }>
       <article className="grid min-h-(--preview-body-height) grid-rows-[auto_1fr] rounded-[1rem] border border-(--line) bg-(--surface) text-left min-[900px]:grid-cols-[12rem_minmax(0,1fr)] min-[900px]:grid-rows-[1fr]">
         <div className="min-w-0 rounded-t-[calc(1rem-1px)] border-b border-(--line) bg-(--surface-2) px-4 py-3 min-[900px]:rounded-tr-none min-[900px]:rounded-bl-[calc(1rem-1px)] min-[900px]:border-r min-[900px]:border-b-0 min-[900px]:p-4">
           <p className="flex items-center gap-2 text-xs font-medium text-(--muted)">
@@ -38,6 +33,6 @@ export function LessonPreviewFrame() {
           }}
         />
       </article>
-    </div>
+    </TerminalFrame>
   );
 }

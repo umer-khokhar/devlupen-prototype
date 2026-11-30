@@ -1,0 +1,25 @@
+// DRAFT COPY: planned AI tutor behavior and scripted example; not a live AI conversation.
+export const AI_TUTOR_COPY = {
+  label: "AI tutor · planned",
+  heading: "Find the gap in your understanding.",
+  description: "The planned tutor is designed to help you explain your thinking—not just hand you an answer.",
+  features: [
+    { title: "Explain", body: "Look at a difficult idea from another angle." },
+    { title: "Question", body: "Get a hint that helps you take the next step." },
+    { title: "Challenge", body: "Check the assumptions behind your explanation." },
+    { title: "Evaluate", body: "Spot a misconception and work through it." },
+  ],
+  exampleLabel: "Illustrative conversation",
+  topic: "Object references",
+  question: "Both variables point to the same object. What happens when alias.count changes?",
+  learnerLabel: "Learner",
+  learnerAnswer: "Only alias changes, because assigning it made a new copy.",
+  learnerOpening: "Only alias changes, because ",
+  misconception: "assigning it made a new copy.",
+  misconceptionLabel: "Assumption to revisit",
+  tutorLabel: "Planned tutor response",
+  feedbackTitle: "Let’s check that assumption.",
+  feedback: "Assignment shares the reference; it doesn’t copy the object. So original.count changes too.",
+  hint: "What would you change if you wanted an independent top-level copy?",
+  note: "Scripted concept preview. No messages are sent to an AI service.",
+} as const;
