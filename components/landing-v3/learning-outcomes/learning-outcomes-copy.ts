@@ -1,7 +1,7 @@
 import type { LearningOutcome } from "./learning-outcomes.types";
 
 export const LEARNING_OUTCOMES_COPY = {
-  heading: "What you'll be able to do",
+  heading: "From knowing syntax to thinking like an engineer.",
   // DRAFT COPY: section label
   label: "What you’ll learn",
   // DRAFT COPY: showcase labels and illustrative examples

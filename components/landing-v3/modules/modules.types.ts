@@ -19,3 +19,12 @@ export type ModuleCardProps = { module: LearningModule };
 export type ModuleSchematicProps = { icons: readonly TopicIcon[] };
 
 export type ModuleTopicRowProps = { topic: ModuleTopic; number: number };
+
+export type LearningStage = {
+  number: string;
+  title: string;
+  description: string;
+  topics: readonly string[];
+  status: "Planned" | "Preview available";
+  href: "#lesson-preview" | null;
+};

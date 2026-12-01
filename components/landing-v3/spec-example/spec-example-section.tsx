@@ -9,7 +9,7 @@ export function SpecExampleSection() {
     <section
       id="ai-era-development"
       aria-labelledby="ai-era-heading"
-      className="mx-auto w-full max-w-(--editorial-width) scroll-mt-8 px-(--gutter) pt-[calc(var(--section-space)/2)] pb-(--section-space)"
+      className="mx-auto w-full max-w-(--content-width) scroll-mt-8 px-(--gutter) py-(--section-space)"
     >
       <div className="grid items-center gap-(--feature-gap) min-[900px]:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
         <div>

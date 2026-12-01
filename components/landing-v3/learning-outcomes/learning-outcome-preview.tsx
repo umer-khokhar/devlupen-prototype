@@ -16,7 +16,7 @@ export function LearningOutcomePreview({ outcome }: LearningOutcomePreviewProps)
             {LEARNING_OUTCOMES_COPY.previewLabel}
           </span>
       }>
-        <div className="grid min-h-104 grid-rows-[auto_1fr] rounded-2xl border border-(--line) bg-(--surface) text-left min-[900px]:min-h-[clamp(30rem,43vw,36rem)] min-[900px]:grid-cols-[12rem_minmax(0,1fr)] min-[900px]:grid-rows-[1fr]">
+        <div className="grid min-h-92 grid-rows-[auto_1fr] rounded-2xl border border-(--line) bg-(--surface) text-left min-[900px]:min-h-[27rem] min-[900px]:grid-cols-[12rem_minmax(0,1fr)] min-[900px]:grid-rows-[1fr]">
           <div className="min-w-0 rounded-t-[calc(1rem-1px)] border-b border-(--line) bg-(--surface-2) px-4 py-3 min-[900px]:rounded-tr-none min-[900px]:rounded-bl-[calc(1rem-1px)] min-[900px]:border-r min-[900px]:border-b-0 min-[900px]:p-4">
             <p className="flex items-center gap-2 text-xs font-medium text-(--muted)">
               <Icon size={15} aria-hidden="true" className="shrink-0 text-(--accent-text)" />

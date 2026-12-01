@@ -1,11 +1,9 @@
+// DRAFT COPY: closing invitation for the foundations-first learning site.
 export const FINAL_CTA_COPY = {
-  headingLead: "Start with the",
-  headingEnd: "first lesson",
-  // DRAFT COPY: small closing-section label for owner review.
-  label: "Your next step",
-  description: "Build solid foundations, then learn to work with AI.",
-  startAction: "Start learning",
-  modulesAction: "See the modules",
+  label: "Start with understanding",
+  heading: "Your next step is a clearer understanding.",
+  description: "Start small. Follow the code. Explain what happens. Build from there.",
+  pathAction: "See the learning path",
 } as const;
 
 export const FINAL_CTA_ARTWORK = {

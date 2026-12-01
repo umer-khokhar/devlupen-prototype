@@ -10,9 +10,9 @@ import { LessonTabs } from "./lesson-tabs";
 export function LessonPreviewFrame() {
   return (
     <TerminalFrame title={
-        <h2 id="lesson-preview-heading" className="rounded-(--radius-pill) bg-(--surface) px-2.5 py-1 text-xs font-medium text-(--muted) [font-family:var(--mono-font)]">
+        <span className="rounded-(--radius-pill) bg-(--surface) px-2.5 py-1 text-xs font-medium text-(--muted) [font-family:var(--mono-font)]">
           {LESSON_PREVIEW_COPY.frameLabel}
-        </h2>
+        </span>
     }>
       <article className="grid min-h-(--preview-body-height) grid-rows-[auto_1fr] rounded-[1rem] border border-(--line) bg-(--surface) text-left min-[900px]:grid-cols-[12rem_minmax(0,1fr)] min-[900px]:grid-rows-[1fr]">
         <div className="min-w-0 rounded-t-[calc(1rem-1px)] border-b border-(--line) bg-(--surface-2) px-4 py-3 min-[900px]:rounded-tr-none min-[900px]:rounded-bl-[calc(1rem-1px)] min-[900px]:border-r min-[900px]:border-b-0 min-[900px]:p-4">

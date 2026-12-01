@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { HEADER_COPY } from "./header-copy";
 import type { MobileDrawerProps } from "./mobile-drawer.types";
@@ -9,6 +9,7 @@ export function MobileDrawer({ children }: MobileDrawerProps) {
   const drawer = useRef<HTMLDialogElement>(null);
   const drawerId = useId();
   const titleId = useId();
+  const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
     const viewport = window.matchMedia("(min-width: 900px)");
@@ -26,7 +27,11 @@ export function MobileDrawer({ children }: MobileDrawerProps) {
         aria-label={HEADER_COPY.openMenu}
         aria-haspopup="dialog"
         aria-controls={drawerId}
-        onClick={() => drawer.current?.showModal()}
+        aria-expanded={isOpen}
+        onClick={() => {
+          drawer.current?.showModal();
+          setIsOpen(true);
+        }}
         className="grid size-(--control-size) cursor-pointer place-items-center rounded-(--radius-pill) border border-(--line) hover:bg-(--surface-2)"
       >
         <Menu size={19} aria-hidden="true" />
@@ -35,6 +40,13 @@ export function MobileDrawer({ children }: MobileDrawerProps) {
         ref={drawer}
         id={drawerId}
         aria-labelledby={titleId}
+        onClose={() => setIsOpen(false)}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") {
+            event.preventDefault();
+            drawer.current?.close();
+          }
+        }}
         onClick={(event) => {
           const target = event.target;
           if (
@@ -46,7 +58,7 @@ export function MobileDrawer({ children }: MobileDrawerProps) {
             drawer.current?.close();
           }
         }}
-        className="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-xs border-l border-(--line) bg-(--surface) text-(--text) backdrop:bg-(--text)/25"
+        className="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-xs overscroll-contain border-l border-(--line) bg-(--surface) text-(--text) backdrop:bg-(--text)/25"
       >
         <div className="flex min-h-full flex-col gap-6 p-5">
           <div className="flex items-center justify-between gap-3">

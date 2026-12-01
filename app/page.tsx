@@ -5,11 +5,11 @@ import { FinalCtaSection } from "@/components/landing-v3/final-cta/final-cta-sec
 import { Footer } from "@/components/landing-v3/footer/footer";
 import { Header } from "@/components/landing-v3/header/header";
 import { HeroSection } from "@/components/landing-v3/hero/hero-section";
-import { LearningLoopSection } from "@/components/landing-v3/learning-loop/learning-loop-section";
 import { LessonPreviewSection } from "@/components/landing-v3/lesson-preview/lesson-preview-section";
 import { LearningOutcomesSection } from "@/components/landing-v3/learning-outcomes/learning-outcomes-section";
+import { LearningMethodSection } from "@/components/landing-v3/learning-method/learning-method-section";
+import { EngineeringLoopSection } from "@/components/landing-v3/learning-loop/engineering-loop-section";
 import { ModulesSection } from "@/components/landing-v3/modules/modules-section";
-import { ProblemSection } from "@/components/landing-v3/problem/problem-section";
 import { SpecExampleSection } from "@/components/landing-v3/spec-example/spec-example-section";
 import { LANDING_COPY } from "@/components/landing-v3/shared/landing-copy";
 import { LANDING_FONT_CLASSES } from "@/components/landing-v3/shared/fonts";
@@ -32,11 +32,11 @@ export default function Home() {
       <main id="main-content" tabIndex={-1} className="flex-1">
         <HeroSection />
         <LessonPreviewSection />
-        <ProblemSection />
+        <LearningMethodSection />
         <LearningOutcomesSection />
-        <LearningLoopSection />
         <ModulesSection />
         <SpecExampleSection />
+        <EngineeringLoopSection />
         <AboutSection />
         <FaqSection />
         <FinalCtaSection />

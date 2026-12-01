@@ -9,17 +9,17 @@ export function HeroSection() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="mx-auto flex w-full max-w-(--content-width) flex-col items-center px-(--gutter) pt-18 pb-16 text-center min-[900px]:pt-28 min-[900px]:pb-20"
+      className="mx-auto flex w-full max-w-(--content-width) flex-col items-center px-(--gutter) pt-16 pb-9 text-center min-[900px]:pt-24 min-[900px]:pb-10"
     >
       <EditorialLabel label={HERO_COPY.audience} />
       <h1
         id="hero-heading"
-        className="text-[clamp(2.25rem,6vw,4.5rem)] leading-[1.05] font-semibold tracking-[-0.03em] [font-family:var(--heading-font)]"
+        className="text-[clamp(2.35rem,5.5vw,4.5rem)] leading-[1.05] font-semibold tracking-[-0.03em] [font-family:var(--heading-font)]"
       >
         <span className="block text-balance">{HERO_COPY.headline}</span>{" "}
-        <span className="block text-balance text-(--accent)">{HERO_COPY.accentHeadline}</span>
+        <span className="block text-balance text-(--accent-text)">{HERO_COPY.accentHeadline}</span>
       </h1>
-      <p className="mt-5 max-w-[65ch] text-base leading-relaxed text-pretty text-(--muted) min-[900px]:mt-6 min-[900px]:text-lg">
+      <p className="mt-5 max-w-[58ch] text-base leading-relaxed text-pretty text-(--muted) min-[900px]:mt-6 min-[900px]:text-lg">
         {LANDING_COPY.description}
       </p>
       <div className="mt-7 flex flex-wrap justify-center gap-2.5 min-[900px]:mt-8">

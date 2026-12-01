@@ -1,30 +1,23 @@
 import type { FaqItem } from "./faq.types";
 
 export const FAQ_HEADING = "Frequently asked questions";
-// DRAFT COPY: subtitle for the FAQ layout.
-export const FAQ_INTRO =
-  "A few things to know before you start learning with Devlupen.";
 
+// DRAFT COPY: preview availability and where to begin until lessons are published.
 export const FAQ_ITEMS: readonly FaqItem[] = [
   {
     question: "Who is Devlupen for?",
-    answer: "Self-taught developers who know basic JavaScript.",
+    answer: "Self-taught developers, beginners with basic programming knowledge, and aspiring software engineers who want a deeper understanding of what they build. The preview uses JavaScript.",
   },
   {
-    question: "Do I need to know JavaScript already?",
-    answer: "Basic JavaScript, yes. The lessons build on it.",
+    question: "Is this only about working with AI?",
+    answer: "No. Programming concepts, problem solving, and understanding applications come first. Working thoughtfully with AI builds on those foundations.",
   },
   {
-    question: "Is it free?",
-    // DRAFT COPY: owner to confirm pricing.
-    answer: "TODO: owner to confirm",
-  },
-  {
-    question: "Will there be videos or an AI tutor?",
-    answer: "The docs are still in progress and come first. Visualizations, code experiments and AI guidance are planned, not available yet. Other formats may follow.",
+    question: "What can I read today?",
+    answer: "The lesson preview on this page covers object references and copies. The full lessons are still being written.",
   },
   {
     question: "Where should I begin?",
-    answer: "Start with Module 1, or jump to Module 2 if you're comfortable with the basics.",
+    answer: "Open the preview and predict which count will change. Use Update alias to check, then follow the diagram to see why.",
   },
 ];

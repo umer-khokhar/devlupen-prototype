@@ -1,5 +1,5 @@
 import { Minus, Plus } from "lucide-react";
-import { FAQ_HEADING, FAQ_INTRO, FAQ_ITEMS } from "./faq-copy";
+import { FAQ_HEADING, FAQ_ITEMS } from "./faq-copy";
 
 export function FaqSection() {
   return (
@@ -15,9 +15,6 @@ export function FaqSection() {
         >
           {FAQ_HEADING}
         </h2>
-        <p className="mx-auto mt-4 max-w-[39rem] text-center leading-relaxed text-(--muted)">
-          {FAQ_INTRO}
-        </p>
         <div className="mx-auto mt-8 max-w-[39rem]">
           {FAQ_ITEMS.map(({ question, answer }) => (
             <details

@@ -5,6 +5,14 @@ export const LESSON_PREVIEW_COPY = {
   title: "Object references vs. copies",
   outcome: "Predict which object changes when you update a property.",
   topicLabel: "JavaScript core concepts",
+  // DRAFT COPY: prediction and feedback for the local preview experiment.
+  experiment: {
+    setup: "The count starts at 1. We assign the original object to alias and make a shallow copy with spread.",
+    question: "If you increase alias.count, which count will change?",
+    operation: "alias.count += 1;",
+    original: "original.count", copy: "copy.count", update: "Update alias", reset: "Reset",
+    explanation: "The original changed because alias points to that same object. The copy has its own count.",
+  },
   overviewLabel: "In this lesson",
   diagramHeading: "Follow the references",
   diagramIntro: "Two names can point to one object. A shallow copy points to a different object.",
