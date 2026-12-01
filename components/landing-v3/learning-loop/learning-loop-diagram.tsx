@@ -1,12 +1,14 @@
 import { ArrowRight, ChevronUp, Repeat2 } from "lucide-react";
 import { LEARNING_LOOP_COPY } from "./learning-loop-copy";
 import { LearningLoopOrbit } from "./learning-loop-orbit";
+import { LoopRoute } from "./loop-route";
 
 export function LearningLoopDiagram() {
   return (
     <div className="mx-auto mt-[clamp(1.75rem,4vw,2.75rem)] max-w-5xl p-[clamp(1rem,4vw,2.5rem)] min-[900px]:py-5">
       <div className="relative mx-auto max-w-lg pe-(--loop-route) [--loop-gap:1.75rem] [--loop-route:2rem] min-[900px]:min-h-92 min-[900px]:max-w-none min-[900px]:pe-0 min-[900px]:[--orbit-block:18%] min-[900px]:[--orbit-inline:14%]">
         <LearningLoopOrbit />
+        <LoopRoute />
         <ol role="list" className="grid grid-rows-4 gap-(--loop-gap) min-[900px]:block">
           {LEARNING_LOOP_COPY.steps.map(({ number, label, icon: Icon }, index) => (
             <li
@@ -29,7 +31,7 @@ export function LearningLoopDiagram() {
           ))}
         </ol>
         <p className="sr-only">{LEARNING_LOOP_COPY.repeat}</p>
-        <div className="absolute end-1.5 inset-y-[calc((100%-3*var(--loop-gap))/8)] w-[calc(var(--loop-route)-0.375rem)] rounded-e-(--radius-small) border border-s-0 border-(--accent-text) min-[900px]:hidden" aria-hidden="true">
+        <div className="absolute end-1.5 inset-y-[calc((100%-3*var(--loop-gap))/8)] w-[calc(var(--loop-route)-0.375rem)] rounded-e-(--radius-small) border border-s-0 border-dotted border-(--accent-text) min-[900px]:hidden" aria-hidden="true">
           <ChevronUp className="absolute -top-px left-0 -translate-x-1/4 -translate-y-1/2 -rotate-90 text-(--accent-text)" size={16} />
           <span className="absolute top-1/2 -right-px grid size-6.5 translate-x-1/2 -translate-y-1/2 place-items-center rounded-(--radius-pill) border border-(--line) bg-(--surface) text-(--accent-text)">
             <Repeat2 size={16} />

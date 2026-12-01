@@ -20,7 +20,7 @@ export function LessonPreviewFrame() {
             <BookOpen size={15} aria-hidden="true" className="shrink-0 text-(--accent-text)" />
             {LESSON_PREVIEW_COPY.topicLabel}
           </p>
-          <p className="mt-3 hidden rounded-lg border border-(--accent-line) bg-(--accent-tint) px-2.5 py-2 text-xs leading-relaxed font-medium text-(--accent-text) min-[900px]:block">
+          <p className="mt-3 hidden rounded-lg border border-(--line) bg-(--surface) px-2.5 py-2 text-xs leading-relaxed font-medium text-(--text) min-[900px]:block">
             {LESSON_PREVIEW_COPY.title}
           </p>
         </div>

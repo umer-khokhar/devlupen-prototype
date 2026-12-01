@@ -63,9 +63,9 @@ export function LearningOutcomesShowcase() {
                 tabIndex={active === index ? 0 : -1}
                 onClick={(event) => selectTab(index, event.currentTarget)}
                 onKeyDown={(event) => handleKey(event, index)}
-                className="flex min-h-(--control-size) shrink-0 cursor-pointer items-center gap-1.5 rounded-(--radius-pill) px-2 text-xs font-medium whitespace-nowrap text-(--muted) hover:bg-(--surface-2) hover:text-(--text) focus-visible:-outline-offset-2 aria-selected:bg-(--accent-tint) aria-selected:text-(--text) aria-selected:hover:bg-(--accent-tint)"
+                className="flex min-h-(--control-size) shrink-0 cursor-pointer items-center gap-1.5 rounded-(--radius-pill) border border-transparent px-2 text-xs font-medium whitespace-nowrap text-(--muted) hover:bg-(--surface-2) hover:text-(--text) focus-visible:-outline-offset-2 aria-selected:border-(--line) aria-selected:bg-(--surface-2) aria-selected:text-(--text) aria-selected:hover:bg-(--surface-2)"
               >
-                <Icon size={13} aria-hidden="true" className="shrink-0 text-(--accent-text)" />
+                <Icon size={13} aria-hidden="true" className="shrink-0" />
                 {tab}
               </button>
             );

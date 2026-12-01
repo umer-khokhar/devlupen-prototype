@@ -1,4 +1,5 @@
 import { EditorialLabel } from "../shared/editorial-label";
+import { MotionReveal } from "../shared/motion-reveal";
 import { AI_ERA_COPY } from "./ai-era-copy";
 import { AiReviewExample } from "./ai-review-example";
 
@@ -13,14 +14,16 @@ export function SpecExampleSection() {
     >
       <div className="grid items-center gap-(--feature-gap) min-[900px]:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
         <div>
-          <EditorialLabel label={copy.label} />
-          <h2
-            id="ai-era-heading"
-            className="max-w-[22ch] text-(length:--editorial-title) leading-[1.1] font-medium tracking-[-0.025em] text-balance [font-family:var(--heading-font)]"
-          >
-            {copy.heading}
-          </h2>
-          <p className="mt-5 max-w-[48ch] text-base leading-relaxed text-pretty text-(--muted)">{copy.description}</p>
+          <MotionReveal>
+            <EditorialLabel label={copy.label} />
+            <h2
+              id="ai-era-heading"
+              className="max-w-[22ch] text-(length:--editorial-title) leading-[1.1] font-medium tracking-[-0.025em] text-balance [font-family:var(--heading-font)]"
+            >
+              {copy.heading}
+            </h2>
+            <p className="mt-5 max-w-[48ch] text-base leading-relaxed text-pretty text-(--muted)">{copy.description}</p>
+          </MotionReveal>
           <div className="mt-8 grid gap-5">
             {copy.habits.map((habit) => (
               <div key={habit.title} className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3">

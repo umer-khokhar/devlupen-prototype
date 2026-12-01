@@ -2,6 +2,8 @@ import { BookOpen, ClipboardList, Sparkles, ListChecks } from "lucide-react";
 
 export const LEARNING_LOOP_COPY = {
   heading: "A simple loop for working with AI",
+  pause: "Pause loop",
+  resume: "Resume loop",
   // DRAFT COPY: screen reader equivalent for the return arrow.
   repeat: "Repeat from step one.",
   // DRAFT COPY: step descriptions and takeaway labels for the cards.

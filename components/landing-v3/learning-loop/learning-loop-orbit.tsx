@@ -4,7 +4,6 @@ import { ORBIT_ARROW_CLASSES } from "./learning-loop-classes";
 export function LearningLoopOrbit() {
   return (
     <div className="absolute inset-0 hidden place-items-center [--loop-edge:color-mix(in_srgb,var(--accent)_32%,var(--line))] min-[900px]:grid" aria-hidden="true">
-      <div className="absolute inset-x-(--orbit-inline) inset-y-(--orbit-block) rounded-(--radius-pill) border border-(--loop-edge) shadow-[0_0_0_0.4375rem_color-mix(in_srgb,var(--accent)_4%,transparent)]" />
       <span className={ORBIT_ARROW_CLASSES}><ChevronRight size={15} /></span>
       <span className={ORBIT_ARROW_CLASSES}><ChevronRight size={15} /></span>
       <span className={ORBIT_ARROW_CLASSES}><ChevronRight size={15} /></span>

@@ -1,5 +1,6 @@
 import { LessonPreviewArt } from "./lesson-preview-art";
 import { LessonPreviewFrame } from "./lesson-preview-frame";
+import { MotionReveal } from "../shared/motion-reveal";
 
 export function LessonPreviewSection() {
   return (
@@ -7,7 +8,7 @@ export function LessonPreviewSection() {
       <div className="relative isolate mx-auto w-full max-w-(--content-width) px-(--gutter) pt-8 pb-8 min-[900px]:pt-14 min-[900px]:pb-12">
         <h2 id="lesson-preview-heading" className="sr-only">See how a lesson works</h2>
         <LessonPreviewArt />
-        <LessonPreviewFrame />
+        <MotionReveal step={5}><LessonPreviewFrame /></MotionReveal>
       </div>
     </section>
   );

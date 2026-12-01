@@ -1,4 +1,5 @@
 import { EditorialLabel } from "../shared/editorial-label";
+import { MotionReveal } from "../shared/motion-reveal";
 import { LEARNING_OUTCOMES_COPY } from "./learning-outcomes-copy";
 import { LearningOutcomesShowcase } from "./learning-outcomes-showcase";
 
@@ -9,7 +10,7 @@ export function LearningOutcomesSection() {
       aria-labelledby="learning-outcomes-heading"
       className="mx-auto w-full max-w-(--content-width) px-(--gutter) pt-10 pb-14 min-[900px]:pt-16 min-[900px]:pb-24"
     >
-      <div className="text-center">
+      <MotionReveal className="text-center">
         <EditorialLabel label={LEARNING_OUTCOMES_COPY.label} />
         <h2
           id="learning-outcomes-heading"
@@ -17,7 +18,7 @@ export function LearningOutcomesSection() {
         >
           {LEARNING_OUTCOMES_COPY.heading}
         </h2>
-      </div>
+      </MotionReveal>
       <LearningOutcomesShowcase />
     </section>
   );
