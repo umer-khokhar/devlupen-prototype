@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { source } from '@/lib/source';
 import { DocsLayout } from 'fumadocs-ui/layouts/docs';
 import { baseOptions } from '@/lib/layout.shared';
@@ -7,7 +8,7 @@ export default async function Layout({ params, children }: LayoutProps<'/[lang]/
 
   return (
     <DocsLayout tree={source.getPageTree(lang)} {...baseOptions(lang)}>
-      {children}
+      <Suspense fallback={null}>{children}</Suspense>
     </DocsLayout>
   );
 }

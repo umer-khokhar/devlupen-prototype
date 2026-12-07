@@ -7,7 +7,7 @@ export default async function Layout({ params, children }: LayoutProps<'/[lang]'
 
   return (
     <RootProvider i18n={i18nProvider(translations, lang)}>
-      <div className="flex flex-col min-h-screen">{children}</div>
+      <div data-fumadocs className="flex flex-col min-h-screen">{children}</div>
     </RootProvider>
   );
 }
