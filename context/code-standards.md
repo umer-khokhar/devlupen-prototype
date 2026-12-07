@@ -28,7 +28,7 @@ Code standards for the Devlupen landing page. Follow these together with `AGENTS
 ## 4. Modular structure
 
 ```text
-components/landing-v3/
+components/landing-page/
 ├── header/
 ├── hero/
 ├── lesson-preview/

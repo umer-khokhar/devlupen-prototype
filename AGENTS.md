@@ -1,318 +1,55 @@
 # AGENTS.md: Devlupen Landing Page
 
-You are building the landing page for **Devlupen**, a docs-first learning site for self-taught developers who know basic JavaScript. Read this whole file before you write any code.
+## Scope
 
-**Stack:** Next.js (App Router), TypeScript, Fumadocs for the docs.
-**Task:** build the landing page UI only.
+The landing page at `/` is finalized. The current implementation in `app/page.tsx` and `components/landing-page/` is the source of truth for its section order, copy, visuals, links, and behavior. This file describes that implementation. If these notes drift from the page, update the notes; change the page only when the owner explicitly requests it. A review or documentation request does not authorize a redesign, component replacement, or dead-code cleanup.
 
----
+Devlupen helps self-taught developers build programming foundations, understand how applications work, and use AI with engineering judgment. Keep the voice plain, direct, and welcoming.
 
-## 1. Inputs
+The current stack is Next.js App Router, TypeScript, React, Tailwind CSS, Lucide, and Framer Motion. This checkout has no `/docs` route. The repository has a reference screenshot at `public/refference-design.png`; it is historical layout reference only. Do not copy third-party branding, artwork, or content from it.
 
-1. **This file** is the source of truth for sections, copy, palette, type, and rules.
-2. **The reference image** `public/refference-design.png` (a GitBook screenshot) is for **layout rhythm, spacing and component style only**: airy white page, centered two-tone headlines, pill buttons, a framed preview, thin-bordered rounded cards, large pale panels, and a tidy footer.
-3. **The user's own 3D and glass assets**, if provided in `public/3d-abatracts` (check the folder and ask if you can't find them).
+## Current page, in order
 
-**Never copy from the reference:** GitBook's artwork, 3D ribbons, logos, copy, customer names, testimonials, statistics, or product wording. Devlupen has its own sections and its own visuals.
+`app/page.tsx` composes the following. Read the referenced folders for the full copy and behavior rather than duplicating it here.
 
-If anything in the reference conflicts with this file, follow this file.
+| # | Section | What the current page renders |
+|---|---|---|
+| 1 | Header (`header/`) | Orange wolf logo and Devlupen wordmark, **Learning Path** and **About** links, a light/dark toggle, and **Explore a lesson**. The mobile navigation opens in a native dialog. The header includes a skip-to-content link. |
+| 2 | Hero (`hero/`) | **For self-taught developers**, followed by **Understand what you build.** and the orange typed line **Think beyond the tutorial.** The description introduces the foundations-first approach. Actions are **Explore a lesson** and **See the learning path**. |
+| 3 | Lesson preview (`lesson-preview/`) | A glass-edged **Lesson preview** for **Object references vs. copies**, with **Overview**, **Diagram**, **Code**, and **Question** tabs. The overview lets readers update an alias and reset the example to see how a reference differs from a shallow copy. This is a local demonstration, not a published docs lesson. |
+| 4 | Learning method (`learning-method/`) | **Go beyond getting it to work.** Three steps: build a mental model, follow what happens, and explain your reasoning. |
+| 5 | Learning outcomes (`learning-outcomes/`) | **From knowing syntax to thinking like an engineer.** Seven tabs pair outcomes with illustrative previews: JavaScript, problem solving, applications, frameworks, specs, verification, and judgment. |
+| 6 | Learning path (`modules/`) | **A foundation to build on. A path to go further.** A four-stage path from programming concepts through working with AI. The JavaScript stage links to the preview. **See the planned curriculum** expands the topics for **Think Like an Engineer** and **Work With AI**. |
+| 7 | Development in the AI era (`spec-example/`) | **Let AI help with the code. Keep the understanding.** An illustrative cart-total review uses a spec to catch the difference between adding and multiplying, then checks the result. The section emphasizes giving context, reviewing the code, and verifying the result. |
+| 8 | Engineering loop (`learning-loop/`) | **A simple loop for working with AI.** The numbered diagram and supporting cards show **Learn the idea → Specify the task → Work with AI → Verify the result**. The desktop route has a pausable tracer. |
+| 9 | About (`about/`) | **Why I'm building Devlupen**, with the current author note and Umer Khokhar byline. |
+| 10 | FAQ (`faq/`) | Four native disclosures cover the intended audience, whether the site is only about AI, what readers can open today, and where to begin. |
+| 11 | Final call to action (`final-cta/`) | **Your next step is a clearer understanding.** Repeats the lesson and learning-path actions and uses the same abstract artwork on desktop. |
+| 12 | Footer (`footer/`) | The wolf logo with the Devlupen wordmark, **Programming foundations. Independent thinking. Better judgment with AI.**, **Learning Path** and **About** links, and a copyright line. |
 
-**Older work:** earlier landing versions (v1, a v2 preview) exist and contain another company's branding and copy. Do not reuse their copy, assets or links. Leave them in place until the user approves removal, and build v3 in a new folder.
+Paths in the table are relative to `components/landing-page/`. `shared/landing-copy.ts` supplies the brand name and description used by the hero and page metadata.
 
----
+## Navigation and curriculum
 
-## 2. Brand
+- **Explore a lesson** goes to `#lesson-preview`; **Learning Path** and **See the learning path** go to `#learning-path`; **About** goes to `#about`. Keep these existing targets working. Do not point current calls to action at an unimplemented `/docs` route.
+- `components/landing-page/modules/modules.ts` is the typed source for the path stages, modules, and topics. Topic statuses are `live` or `soon`; the current topics are planned and show **Coming soon** without a link. A local preview does not make a full topic live.
+- Preserve the distinction between real content and illustrative examples. Do not add unsupported claims about pricing, paid access, videos, an AI tutor, outcomes, or lesson availability. Do not invent testimonials, statistics, or endorsements.
 
-- **Name:** Devlupen (pronounced dev-LOO-pen)
-- **What it is:** structured, documentation-style lessons that help self-taught developers build solid foundations, then learn to work with AI.
-- **Tone:** clear, direct, welcoming, a little technical. Plain words and short sentences. No hype.
-- **Logo:** a simple bold "D" in off-white on an orange rounded square. Look for the file in `public/brand/` or the project's assets. If none exists, create a **temporary inline SVG placeholder** of a bold "D" and mark it with `// PLACEHOLDER: replace with final logo`.
-- **Wordmark:** "Devlupen" in the heading font, weight 600.
+## Design and motion
 
----
+- `components/landing-page/shared/landing-theme.ts` defines the scoped tokens on `[data-devlupen-landing]`. The current light background is `#ffffff`, with a pale `#f7f8fa` secondary surface and `#e5e7eb` borders. Dark mode uses `#0b0c0f` for the page and `#14161a` for the primary surface. Orange `#ff580c` is the brand accent; use the existing `--accent-text` token for accented text. The primary pills are dark ink in light mode and invert in dark mode. Code panels stay dark.
+- `components/landing-page/shared/fonts.ts` loads Rubik (headings, 500/600), Inter (body, 400/500), and JetBrains Mono (code and labels, 400/500) through `next/font/google`. The landing page uses Tailwind utilities and primarily switches to its desktop layout at 900px.
+- The current brand mark is `public/Orange Wolf Profile Icon.png`. `public/3d-abatracts/shape3.png` is used behind the lesson preview and in the final CTA. The preview art loads eagerly, and the closing art uses lazy loading and is hidden below 900px. Decorative artwork uses empty alt text and is hidden from assistive technology.
+- The theme is scoped to the landing page, follows the system preference by default, and persists a manual selection locally. Preserve both modes and visible keyboard focus.
+- The approved motion includes entrance reveals, the hero typing loop, and the desktop learning-loop tracer. Preserve the reduced-motion behavior and existing pause/resume controls. Do not add new autoplay effects without approval.
 
-## 3. Design tokens
+## Engineering and verification
 
-Define these as CSS custom properties **scoped to the landing page** (do not change global styles). Provide a light and a dark set.
-
-```css
-:root {
-  --bg: #ffffff;
-  --surface: #ffffff;
-  --surface-2: #f6f3ef;
-  --line: #e8e4df;
-  --text: #111318;
-  --muted: #5b6270;
-  --accent: #ff580c;
-  --accent-hover: #e54a05;
-  --accent-text: #c2410c;
-  --accent-tint: #fff1ea;
-  --accent-line: #ffd9c7;
-  --button-bg: #111318;
-  --button-text: #ffffff;
-  --code-bg: #0f1115;
-  --code-text: #e6edf3;
-}
-
-.dark {
-  --bg: #0b0c0f;
-  --surface: #14161a;
-  --surface-2: #1b1e23;
-  --line: #2a2d33;
-  --text: #f4f2ee;
-  --muted: #a0a6b2;
-  --accent: #ff580c;
-  --accent-hover: #ff7a33;
-  --accent-text: #ff7a33;
-  --accent-tint: rgba(255, 88, 12, 0.12);
-  --accent-line: rgba(255, 88, 12, 0.32);
-  --button-bg: #f4f2ee;
-  --button-text: #111318;
-  --code-bg: #101216;
-  --code-text: #e6edf3;
-}
-```
-
-**Colour rules**
-- `#FF580C` is the single accent. Use it on roughly 5 to 10 percent of the screen: highlighted headline words, icons, badges, borders, focus rings.
-- **Primary buttons are dark ink with white text** (inverted in dark mode). They are not orange.
-- Use dark ink text on bright orange (`#FF580C`). Use off-white text on a darker orange only if the pairing meets WCAG AA.
-- Use only fully opaque backgrounds on or around buttons and icons, including selected and hover states and numbered badges, unless the owner explicitly requests transparency. Use a solid theme color with dark ink or off-white text that meets WCAG AA; do not use alpha-blended tints, opacity utilities, or translucent overlays for these fills.
-- Use `--accent-text` for small orange text and links.
-- Code panels stay dark in both modes.
-- Check the contrast of every text and background pairing, and report any that fail WCAG AA.
-- Support light and dark mode with a toggle. Respect `prefers-color-scheme` on first load.
-
-**Typography** (load with `next/font/google`, landing-scoped)
-- **Headings:** Rubik, weights 500 and 600 only
-- **Body:** Inter, weights 400 and 500
-- **Mono (code, small labels, numbers):** JetBrains Mono, weights 400 and 500
-- Hero headline 56 to 72px (about 36 to 44px on mobile), letter-spacing about -0.03em, line-height about 1.05
-- Section headings 36 to 48px, letter-spacing about -0.02em, line-height about 1.1
-- Body 16 to 18px, line-height 1.6; keep body text around 65 to 75 characters wide
-- Mono labels 12 to 13px, uppercase, letter-spacing 0.08em, used only for small labels like `MODULE 01`
-- Sentence case. Left-align reading text. Provide `system-ui` and `ui-monospace` fallbacks.
-
-**Shape and spacing**
-- Radius: 12px small, 20 to 24px cards, full pill for buttons
-- 1px `--line` borders, one soft shadow style
-- Generous vertical spacing, one centered content column with a wide max-width
-- Cards only where content is genuinely grouped; let other content sit directly on the page
-
-**Glass style** (use sparingly: the lesson preview frame and one or two highlight cards)
-
-```css
-.glass {
-  background: rgba(255, 255, 255, 0.65);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  box-shadow: 0 8px 32px rgba(17, 19, 24, 0.08);
-}
-.dark .glass {
-  background: rgba(20, 22, 26, 0.6);
-  border-color: rgba(255, 255, 255, 0.08);
-}
-```
-Add a solid fallback for browsers without `backdrop-filter`. Text on glass must keep AA contrast.
-
----
-
-## 4. Sections (build in this order)
-
-All text below is draft copy. Use it as written unless told otherwise. Do not invent extra claims.
-
-### 1. Header
-- Logo, links: **Docs**, **Modules**, **About**, theme toggle, and a dark pill button **Start learning**
-- Mobile drawer, skip-to-content link, visible focus styles
-- No pricing, login, platform dropdown or announcement banner
-
-### 2. Hero
-- Small pill badge: `For self-taught developers`
-- Headline, two lines in the same size and weight:
-    - Line 1 in `--text`: **Understand what you build.**
-    - Line 2 in `--accent`: **Know what to learn next.**
-- Subtext: *For self-taught developers who know basic JavaScript. Build solid foundations, then learn to work with AI.*
-- Buttons: **Start learning** (dark pill) and **See the modules** (outline pill, scrolls to Modules)
-- Visual: the framed lesson preview from section 3, with 3D/glass shapes partly behind it and overlapping its corners (see section 6)
-
-### 3. Lesson preview
-- Heading: **See how a lesson works**
-- A framed, glass-edged preview of a lesson page, built from DOM and CSS: lesson title, a one-line outcome, a short explanation, a small diagram, a dark code block, and a "Think it through" question
-- Use the topic **object references vs. copies** for the content. Label the frame **Lesson preview**.
-
-### 4. The problem
-- Heading: **AI can write code. Can you tell if it's right?**
-- Three short points: *Knowing what to ask for*, *Knowing if the result is correct*, *Knowing what to learn next*
-- Layout: text with a simple visual, in the GitBook alternating-row style
-
-### 5. What you'll learn
-- Heading: **What you'll be able to do**
-- A clean list, with small orange icons:
-    - Understand how JavaScript really works: references, async and the event loop
-    - Think through a problem like an engineer
-    - See how the parts of an application fit together
-    - Learn any framework or library without getting lost
-    - Write specs that tell an AI agent what you want
-    - Review, test and verify AI-written code
-    - Decide when to use AI, and when not to
-
-### 6. The learning loop
-- Heading: **A simple loop for working with AI**
-- One diagram, four steps in order: **Learn the idea → Specify the task → Work with AI → Verify the result**
-- Build it from DOM and SVG, with numbered steps in mono. No animation required.
-
-### 7. The modules
-- Heading: **Two modules, one path**
-- Two large cards side by side (stacked on mobile), driven from **one typed data file** (see section 5)
-
-**Module 1: Think Like an Engineer**
-1. JavaScript Core Concepts
-2. Problem Solving and Computational Thinking
-3. How Applications Work
-4. Engineering Habits
-5. Approaching Frameworks and Libraries
-
-**Module 2: Work With AI**
-1. The Mental Model Shift
-2. How AI Coding Tools Work
-3. AI-Assisted Development
-4. Spec-Driven Development
-5. Verifying AI Output
-6. Decisions and Judgment
-7. Worked Project
-
-### 8. Spec example
-- Heading: **A vague request vs. a clear spec**
-- Two panels side by side. Label the section **Illustrative example**.
-    - **Vague:** "Make a login page."
-    - **Clear spec:** a short list covering the goal, inputs, validation rules, error messages, what happens on success, and acceptance criteria
-- A one-line caption under each panel on what the AI is likely to produce
-
-### 9. About
-- Heading: **Why I'm building Devlupen**
-- Placeholder draft (the owner will rewrite it): *I'm writing Devlupen in the open for developers who taught themselves and want to work well with AI. The lessons are still being written, and you'll see what's ready and what's coming.*
-- Mark clearly with `// DRAFT COPY: owner to rewrite`
-
-### 10. FAQ
-Use native `details` / `summary`. Draft answers:
-1. **Who is Devlupen for?** Self-taught developers who know basic JavaScript.
-2. **Do I need to know JavaScript already?** Basic JavaScript, yes. The lessons build on it.
-3. **Is it free?** `TODO: owner to confirm`. Do not invent an answer.
-4. **Will there be videos or an AI tutor?** The docs come first. Other formats may follow. Do not promise dates.
-5. **Where should I begin?** Start with Module 1, or jump to Module 2 if you're comfortable with the basics.
-
-### 11. Final call to action
-- Heading: **Start with the first lesson**
-- Buttons: **Start learning** and **See the modules**
-- A softer repeat of the hero artwork behind or beside it
-
-### 12. Footer
-- Logo and one-line description: *Structured lessons for developers learning with AI.*
-- Links to **working destinations only**: Docs, Modules, About, and GitHub if a URL is provided
-- No social icons, legal links or contact details unless real URLs are provided
-- A large "Devlupen" wordmark as local text or SVG
-
----
-
-## 5. Data and links
-
-- Keep module names, topics, links and status in **one typed data file** (for example `components/landing-v3/modules.ts`). Page titles may change as lessons are written, so never hard-code them in component text.
-- Each topic has `title`, `href` and `status: "live" | "soon"`.
-- Link only to routes that exist. Show a **Coming soon** badge, with no link, for topics that don't have a page yet.
-- **Start learning** should point to the first existing docs page. If none is known, link to `/docs` and note it in your summary.
-
----
-
-## 6. Visuals and assets
-
-**The user's 3D and glass artwork**
-- Use it in at most **three places**: the hero, one mid-page panel (behind the modules or the loop), and the final call to action. Everything else stays flat.
-- Never place small text over artwork. Text sits on plain or glass surfaces.
-- Use `next/image`, local files only, lazy-load everything except the hero image, and keep the hero asset small. Use empty alt text and hide decorative art from assistive technology.
-- Test it in both modes and on mobile. Hide or crop some shapes on small screens so they don't push content.
-- If the artwork conflicts with the light or dark palette, say so in your summary and don't edit the files.
-
-**When a visual is missing (important)**
-Do **not** stop or ask. Prototype it:
-1. If it can be built from DOM, CSS or inline SVG (diagrams, the lesson preview, the loop, icons, panels), build it.
-2. If it needs artwork you don't have (3D shapes, illustrations), use a **simple CSS placeholder**, such as a soft orange blurred shape or a labelled box.
-3. Mark every placeholder in the code with a comment: `// PLACEHOLDER: <what is needed>`.
-4. At the end, list all placeholders in your summary, so the owner knows what to supply.
-
-Never download artwork from the internet, never trace or imitate the reference's artwork, and never hotlink external images.
-
----
-
-## 7. Honest-content rules
-
-- No testimonials, customer logos, partner names, learner counts, ratings, statistics or awards.
-- No claims about pricing, access model, video, interactive practice or an AI tutor beyond what's written above.
-- No "master", "guaranteed", job or interview promises.
-- Any example or preview that isn't from a published lesson must be labelled as an example or preview.
-- If you need copy that isn't in this file, use a short, neutral placeholder and mark it `// DRAFT COPY`.
-
----
-
-## 8. Engineering rules
-
-- Use server components by default. Add `"use client"` only for interaction (theme toggle, mobile menu, FAQ if needed).
-- **No new dependencies** without asking. Prefer what's installed (React, Next.js, Lucide, Fumadocs, Tailwind if present). Magic UI patterns are welcome if they add no dependency and fit the design.
-- Build in a **landing-only folder** (for example `components/landing-v3/`), with small single-purpose components and CSS modules, or the project's existing styling approach.
-- Responsive: stack below 900px, and test at 320, 375, 768, 1024, 1440 and 1920 px with no horizontal overflow.
-- Accessibility: semantic landmarks, one `h1`, logical heading order, visible focus styles, keyboard-usable controls, decorative visuals hidden from assistive technology.
-- Motion: subtle entrance fades only. Everything must respect `prefers-reduced-motion`. No autoplaying loops.
-- Metadata: set the page title, description and Open Graph tags from the copy above.
-- Performance: optimized images, no render-blocking third-party scripts.
-
----
-
-## 9. Do not touch
-
-Unless the user explicitly asks:
-- Documentation routes and content, Fumadocs configuration, global styles, shared components, `package.json`, lockfiles, build or lint configuration, environment files
-- Files under `/context/`
-- Existing v1 and v2 landing folders (leave them in place)
-
-If the landing page needs a change to any of these, **stop and ask**, and explain why.
-
-Known unrelated issues from earlier work: lint fails because typescript-eslint doesn't support the installed TypeScript version, and `npm run build` fails type checking on `components/codeblock.tsx:137`. Report them if they still appear. Do not fix them as part of this task.
-
-No commits, pushes or deployments unless asked.
-
----
-
-## 10. Working process
-
-1. Read this file, view the reference image, and check which assets exist.
-2. Inspect the project structure and confirm where files belong.
-3. State a short plan: tokens and fonts first, then sections 1 to 12 in order.
-4. Build one section at a time. Review each at desktop and mobile widths before moving on.
-5. Run lint and the build, and report results (including the known outside-scope failures).
-6. Confirm via `git status` that nothing outside the landing folder was modified.
-
-**Final summary must include:** files created, assumptions, every `PLACEHOLDER` and `DRAFT COPY` marker, any contrast failures, and open questions for the owner.
-
----
-
-## Code Standards
-
-- Read `./context/code-standards.md` for the code standards and what to use
-
-## 11. Definition of done
-
-- [ ] All 12 sections built in order with the copy above
-- [ ] Light and dark modes both work, with a toggle
-- [ ] Orange `#FF580C` is the only accent, and primary buttons are dark ink
-- [ ] Rubik, Inter and JetBrains Mono load via `next/font`
-- [ ] Module data comes from one file, with "Coming soon" for missing pages
-- [ ] 3D and glass art is used in no more than three places, with placeholders for anything missing
-- [ ] No other company's name, branding, copy, artwork or links anywhere in the new code (search for "Prisma" and "GitBook")
-- [ ] No fake testimonials, logos, statistics or unconfirmed claims
-- [ ] No external image URLs
-- [ ] Responsive with no horizontal overflow, reduced motion respected, keyboard navigation works
-- [ ] Nothing outside the landing folder changed
-- [ ] Summary delivered with placeholders and open questions listed
+- For explicitly requested landing changes, use `components/landing-page/` and keep `app/page.tsx` as the composition entry point. Prefer small server components; keep client code where interaction or motion requires it. Keep copy and structured data near the section that uses them.
+- For new or explicitly revised UI, prefer an existing Magic UI or shadcn/ui component when it fits the approved design, behavior, and dependencies. Use custom UI when those options do not fit. The current styles, native controls, and Magic UI adaptations are part of the approved implementation. Do not retrofit them solely to change component libraries.
+- Read `context/code-standards.md` for supporting conventions. This file governs scope and takes precedence where older notes conflict with the finalized page or these component-library rules.
+- Ask before adding dependencies. Keep docs, global styles, shared components, package and lock files, config, `context/`, and earlier landing work outside the scope of a landing change unless explicitly requested. Remove unused code only when cleanup is requested and its scope has been verified. Do not commit, push, or deploy unless asked.
+- For page code changes, run lint, type-check, and build. For visual or interaction changes, check both themes and widths of 320, 375, 768, 1024, 1440, and 1920px. Check for overflow, visible keyboard focus, correct anchor navigation, reduced motion, and WCAG AA text contrast. For documentation-only edits, verify the diff and confirm the page code is unchanged.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

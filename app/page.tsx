@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
-import { AboutSection } from "@/components/landing-v3/about/about-section";
-import { FaqSection } from "@/components/landing-v3/faq/faq-section";
-import { FinalCtaSection } from "@/components/landing-v3/final-cta/final-cta-section";
-import { Footer } from "@/components/landing-v3/footer/footer";
-import { Header } from "@/components/landing-v3/header/header";
-import { HeroSection } from "@/components/landing-v3/hero/hero-section";
-import { LessonPreviewSection } from "@/components/landing-v3/lesson-preview/lesson-preview-section";
-import { LearningOutcomesSection } from "@/components/landing-v3/learning-outcomes/learning-outcomes-section";
-import { LearningMethodSection } from "@/components/landing-v3/learning-method/learning-method-section";
-import { EngineeringLoopSection } from "@/components/landing-v3/learning-loop/engineering-loop-section";
-import { ModulesSection } from "@/components/landing-v3/modules/modules-section";
-import { SpecExampleSection } from "@/components/landing-v3/spec-example/spec-example-section";
-import { LANDING_COPY } from "@/components/landing-v3/shared/landing-copy";
-import { LANDING_FONT_CLASSES } from "@/components/landing-v3/shared/fonts";
-import { LANDING_THEME } from "@/components/landing-v3/shared/landing-theme";
+import { AboutSection } from "@/components/landing-page/about/about-section";
+import { FaqSection } from "@/components/landing-page/faq/faq-section";
+import { FinalCtaSection } from "@/components/landing-page/final-cta/final-cta-section";
+import { Footer } from "@/components/landing-page/footer/footer";
+import { Header } from "@/components/landing-page/header/header";
+import { HeroSection } from "@/components/landing-page/hero/hero-section";
+import { LessonPreviewSection } from "@/components/landing-page/lesson-preview/lesson-preview-section";
+import { LearningOutcomesSection } from "@/components/landing-page/learning-outcomes/learning-outcomes-section";
+import { LearningMethodSection } from "@/components/landing-page/learning-method/learning-method-section";
+import { EngineeringLoopSection } from "@/components/landing-page/learning-loop/engineering-loop-section";
+import { ModulesSection } from "@/components/landing-page/modules/modules-section";
+import { SpecExampleSection } from "@/components/landing-page/spec-example/spec-example-section";
+import { LANDING_COPY } from "@/components/landing-page/shared/landing-copy";
+import { LANDING_FONT_CLASSES } from "@/components/landing-page/shared/fonts";
+import { LANDING_THEME } from "@/components/landing-page/shared/landing-theme";
 
 export const metadata: Metadata = {
   title: LANDING_COPY.brand,
